@@ -6,7 +6,7 @@ namespace Webdev.Core
 {
     public abstract class CanFail
     {
-        private readonly List<string> _errors = new List<string>();
+        private readonly List<string> _errors = [];
 
         /// <summary>
         /// Throws an exception for critical errors and stores other non-critical errors
@@ -34,7 +34,7 @@ namespace Webdev.Core
         {
             return _errors
                 .Aggregate(string.Empty,
-                    (accumulator, value) => accumulator += string.Format("{0}{1} ", value, separator)).Trim();
+                    (accumulator, value) => accumulator += $"{value}{separator} ").Trim();
         }
     }
 }

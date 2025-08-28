@@ -6,12 +6,7 @@ namespace Webdev.Http
 {
     public class Client
     {
-        private readonly HttpClient _client;
-
-        public Client()
-        {
-            _client = new HttpClient();
-        }
+        private readonly HttpClient _client = new();
 
         /// <summary>
         /// /

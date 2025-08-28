@@ -28,13 +28,13 @@ namespace Webdev.Core
         /// </summary>
         private void Load()
         {
-            if (Data.ContainsKey("status")) WasSuccessful = Data["status"].ToLower() == Constants.ResponseOk;
+            if (Data.TryGetValue("status", out var value)) WasSuccessful = value.ToLower() == Constants.ResponseOk;
 
-            if (Data.ContainsKey("browserurl")) HasRedirect = true;
+            if (Data.TryGetValue("browserurl", out var browserUrl)) HasRedirect = true;
 
             if (WasSuccessful) return;
 
-            if (Data.ContainsKey("error")) Fail(Data["error"]);
+            if (Data.TryGetValue("error", out var error)) Fail(error);
         }
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace Webdev.Core
         /// <returns></returns>
         public string PollUrl()
         {
-            return Data.ContainsKey("pollurl") ? Data["pollurl"] : "";
+            return Data.TryGetValue("pollurl", out var value) ? value : "";
         }
 
 
