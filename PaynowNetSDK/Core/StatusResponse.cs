@@ -46,15 +46,15 @@ namespace Webdev.Core
             if (!Data.ContainsKey("error"))
                 WasSuccessful = true;
 
-            if (Data.ContainsKey("status")) WasPaid = Data["status"].ToLower() == Constants.ResponsePaid;
+            if (Data.TryGetValue("status", out var status)) WasPaid = status.ToLower() == Constants.ResponsePaid;
 
-            if (Data.ContainsKey("amount")) Amount = Convert.ToDecimal(Data["amount"]);
+            if (Data.TryGetValue("amount", out var amount)) Amount = Convert.ToDecimal(amount);
 
-            if (Data.ContainsKey("reference")) Reference = Data["reference"];
+            if (Data.TryGetValue("reference", out var reference)) Reference = reference;
 
             if (WasSuccessful) return;
 
-            if (Data.ContainsKey("error")) Fail(Data["error"]);
+            if (Data.TryGetValue("error", out var error)) Fail(error);
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Webdev.Core
         /// <returns></returns>
         public string PollUrl()
         {
-            return Data.ContainsKey("pollurl") ? Data["pollurl"] : "";
+            return Data.TryGetValue("pollurl", out var pollUrl) ? pollUrl : "";
         }
 
         public bool Paid()
